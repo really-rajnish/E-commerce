@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce</title>
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+    <header>
+        <div  id="user-display"></div>
+<h1>🛍 MyShop</h1>
+    
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="product.html">Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="login.html">Login</a>
+    </nav>
+    </header>
+    <section class="main">
+        <h2>welcome to my shop</h2>
+        <p>find the best deals on top product</p>
+        <a href="product.html" class="btn">Shop Me</a>
+    </section>
+    <section class="highlights">
+        <h2>Why Choose Us?</h2>
+        <ul>
+            <li>✔️High Quality Products</li>
+             <li>✔️Best Price Guarantee</li>
+              <li>✔️Fast And Secure Delivery</li>
+               <li>✔️24/7 Customer Support</li>
+                <li>✔️Easy Return And Refunds</li>
+        </ul>
+    </section>
+
+
+
+    <footer>
+        <p>© 2025 MyShop. All Rights Reserved.</p>
+    </footer>
+    <script>
+        let user = localStorage.getItem("logingUser");
+
+        if(user){
+            document.getElementById("user-display").innerText = `Logged in as: ${user}`;
+        } else {
+            document.getElementById("user-display").innerText = `Not logged in`;
+        }
+    </script>
+    <script>
+        let inactivityTimeout;
+        const INACTIVITY_TIME = 300000; // 300 seconds in milliseconds
+
+        if(user){
+            document.getElementById("user-display").innerText = `Logged in as: ${user}`;
+        } else {
+            document.getElementById("user-display").innerText = `Not logged in`;
+        }
+
+        // Function to reset inactivity timer
+        function resetInactivityTimer() {
+            clearTimeout(inactivityTimeout);
+            
+            inactivityTimeout = setTimeout(() => {
+                // Auto logout
+                localStorage.removeItem("logingUser");
+                document.getElementById("user-display").innerText = "Not logged in";
+                alert("You have been logged out due to inactivity.");
+            }, INACTIVITY_TIME);
+        }
+
+        // Track mouse movement
+        document.addEventListener("mousemove", resetInactivityTimer);
+        
+        // Track keyboard activity
+        document.addEventListener("keydown", resetInactivityTimer);
+
+        // Start timer on page load if user is logged in
+        if(user){
+            resetInactivityTimer();
+        }
+    </script>
+ 
+    
+</body>
+</html>
